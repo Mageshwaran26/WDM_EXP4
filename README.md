@@ -1,10 +1,6 @@
-## EX4 Implementation of Cluster and Visitor Segmentation for Navigation patterns
-### NAME: Mageshwaran T.A
-### REG NO: 212224230146
-### DATE: 21.11.2026
-
-### AIM: 
-To implement Cluster and Visitor Segmentation for Navigation patterns in Python.
+### EX4 Implementation of Cluster and Visitor Segmentation for Navigation patterns
+### DATE: 23.11.26
+### AIM: To implement Cluster and Visitor Segmentation for Navigation patterns in Python.
 ### Description:
 <div align= "justify">Cluster visitor segmentation refers to the process of grouping or categorizing visitors to a website, 
   application, or physical location into distinct clusters or segments based on various characteristics or behaviors they exhibit. 
@@ -22,92 +18,87 @@ To implement Cluster and Visitor Segmentation for Navigation patterns in Python.
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Read CSV file
 df = pd.read_csv("clustervisitor.csv")
 
-# Select Age feature
-X = df["Age"].tolist()
-
-# Number of clusters
+X = df["Age"].values
 k = 3
 
-# Step 1: Choose initial centroids (first k values)
-centroids = X[:k]
+centroids = list(X[:k])
 
 while True:
     clusters = [[] for _ in range(k)]
     labels = []
 
-    # Step 2: Assign each data point to the nearest centroid
     for value in X:
         distances = [abs(value - c) for c in centroids]
         cluster = distances.index(min(distances))
         clusters[cluster].append(value)
         labels.append(cluster)
 
-    # Step 3: Calculate new centroids
     new_centroids = []
+
     for cluster in clusters:
         if len(cluster) > 0:
             new_centroids.append(sum(cluster) / len(cluster))
         else:
             new_centroids.append(0)
 
-    # Step 4: Stop if centroids do not change
     if new_centroids == centroids:
         break
 
     centroids = new_centroids
 
-# Add cluster labels to DataFrame
 df["Cluster"] = labels
 
-# Display complete dataset
-print("Complete Dataset")
+print("\nComplete Dataset\n")
 print(df)
 
-print("\nVisitor Segmentation (Cluster-wise)\n")
-
-# Display cluster-wise output
 for i in range(k):
-    print(f"Cluster {i}")
+    print(f"\nCluster {i}\n")
     print(df[df["Cluster"] == i])
-    print("-" * 50)
 
 ```
 ### Output:
-![alt text](image.png)
-![alt text](image-1.png)
-
-![alt text](image-2.png)
-![alt text](image-3.png)
-![alt text](image-4.png)
+<img width="945" height="752" alt="Screenshot 2026-11-23 181752" src="https://github.com/user-attachments/assets/5c324915-f652-4552-ac87-a7b4dc89f05a" />
+<img width="675" height="310" alt="Screenshot 2026-11-23 181801" src="https://github.com/user-attachments/assets/0b5c1df4-34ed-4ae2-9940-60efceca38cd" />
+<img width="677" height="332" alt="Screenshot 2026-11-23 181807" src="https://github.com/user-attachments/assets/f8827905-ee40-4e3d-bd34-6fb98276d53e" />
+<img width="742" height="290" alt="Screenshot 2026-11-23 181818" src="https://github.com/user-attachments/assets/748fb3b8-ef4d-4539-b18f-2d1973217f3c" />
 
 
 ### Visualization:
 ```python
-
-plt.figure(figsize=(8,6))	
-
 colors = ["red", "blue", "green"]
 
-for i in range(k):
+plt.figure(figsize=(8,5))
+
+for i in range(3):
     cluster_data = df[df["Cluster"] == i]
     plt.scatter(cluster_data["Age"],
-                cluster_data["Cluster"],
+                [i] * len(cluster_data),
                 color=colors[i],
                 s=80,
                 label=f"Cluster {i}")
 
+plt.scatter(centroids,
+            range(3),
+            color="black",
+            marker="X",
+            s=200,
+            label="Centroids")
+
 plt.xlabel("Age")
 plt.ylabel("Cluster")
 plt.title("Visitor Segmentation using K-Means")
+plt.yticks([0, 1, 2], ["Cluster 0", "Cluster 1", "Cluster 2"])
 plt.legend()
 plt.grid(True)
 plt.show()
+
 ```
 ### Output:
-![alt text](image-5.png)
+
+<img width="1127" height="632" alt="Screenshot 2026-11-23 181930" src="https://github.com/user-attachments/assets/f930249e-2b22-4087-998c-06707f2873c5" />
 
 ### Result:
-Thus the Cluster and Visitor Segmentation for Navigation patterns using Python was implemented successfully.
+
+Thus, the K-Means clustering algorithm was successfully implemented, and the visitors were grouped into different clusters and visualized using a scatter plot.
